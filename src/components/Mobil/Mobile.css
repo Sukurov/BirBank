@@ -1,0 +1,112 @@
+.mobile-main {
+  width: 100%;
+  min-height: 400px;
+  height: auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 2rem;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 100px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.mobile-main > span {
+  max-width: 600px;
+  text-align: center;
+  font-weight: 555;
+  font-size: 3.5rem;
+}
+.mobile-main .mobile-download {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+}
+.mobile-main .mobile-download .app-store {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.mobile-main .mobile-download .app-store .app-store-black-div {
+  padding: 15px 20px;
+  background: #25282b;
+  border-radius: 10px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.mobile-main
+  .mobile-download
+  .app-store
+  .app-store-black-div
+  .app-store-black-div-txt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.mobile-main
+  .mobile-download
+  .app-store
+  .app-store-black-div
+  .app-store-black-div-txt
+  span {
+  font-size: 1rem;
+  color: white;
+  text-align: left;
+}
+.mobile-main
+  .mobile-download
+  .app-store
+  .app-store-black-div
+  .app-store-black-div-txt
+  span:nth-child(2) {
+  font-size: 0.9rem;
+  font-weight: 444;
+}
+.mobile-main .mobile-download .qr-scane {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.mobile-main .mobile-download .qr-scane img {
+  width: 150px;
+}
+.mobile-main .mobile-birbank {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.mobile-main .mobile-birbank img {
+  width: 360px;
+  object-fit: contain;
+}
+
+.mobile-main .backgorund-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mobile-main .backgorund-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}

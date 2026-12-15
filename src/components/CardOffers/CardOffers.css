@@ -1,0 +1,62 @@
+.card-offers-main {
+  width: 100%;
+  display: flex;
+  padding: 40px 0;
+  justify-content: center;
+  align-items: center;
+}
+.card-offers-main .card-offers {
+  width: 68%;
+  border-radius: 10px;
+  padding: 35px;
+  background-color: #25282b;
+  display: flex;
+  color: white;
+  justify-content: center;
+  align-items: center;
+}
+.card-offers-main .card-offers .card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.card-offers-main .card-offers .card-text span {
+  font-size: 2.2rem;
+  max-width: 600px;
+  font-weight: 444;
+}
+.card-offers-main .card-offers .card-text p {
+  max-width: 520px;
+}
+.card-offers-main .card-offers .card-text a {
+  text-decoration: none;
+  background-color: white;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  border: none;
+  border-radius: 10px;
+  height: 56px;
+  width: 233px;
+  margin-top: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: black;
+  justify-content: center;
+  gap: 5px;
+}
+.card-offers-main .card-offers .card-img {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+  padding: 20px;
+}
+
+.card-offers-main .card-offers .card-img img {
+  width: 360px;
+  margin-left: 150px;
+  margin-bottom: -55px;
+  object-fit: contain;
+}

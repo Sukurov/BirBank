@@ -1,0 +1,123 @@
+.ServiceOffers_main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+.ServiceOffers_main .ServiceOffers {
+  width: 68%;
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  background-color: #fdf0f1;
+  padding: 15px 0;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox:nth-child(2){
+    background-color: #f3f3f5;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt span {
+  font-size: 2.5rem;
+  max-width: 200px;
+  font-weight: 555;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt p {
+  max-width: 240px;
+  font-size: 0.9rem;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt a {
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: red;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 20px;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_img {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  position: relative;
+  padding: 20px;
+  height: 250px;
+}
+
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_img img {
+  width: 250px;
+  display: block;
+  margin-bottom: -45px;
+  object-fit: contain;
+  transform: translateX(50px);
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sag {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  border-radius: 10px;
+  background-image: url("/src/assets/img/servicebox_img3.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  padding: 45px;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_txt {
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_txt span {
+  font-size: 2rem;
+  color: white;
+  font-weight: 555;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_txt p {
+  font-size: 0.9rem;
+  color: white;
+  max-width: 280px;
+}
+
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_etrafli {
+  margin-top: auto;
+}
+.ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_etrafli a{
+    width: 150px;
+    background-color: white;
+    text-decoration: none;
+    color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 42px;
+    border-radius: 4px;
+    cursor: pointer;
+}
