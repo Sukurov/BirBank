@@ -1,11 +1,13 @@
-
 import "./Navbar.css";
 import { FaLocationDot } from "react-icons/fa6";
 import BirBankLogo from "../../assets/img/BirBank_Logo.svg";
 import { useState, useEffect } from "react";
+import type { MouseEvent } from "react";
 
 export default function Navbar() {
   const [isFixed, setIsFixed] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
 
   useEffect(() => {
     function handleScroll() {
@@ -19,28 +21,35 @@ export default function Navbar() {
     };
   }, []);
 
+  function toggleMobileSubmenu(
+    event: MouseEvent<HTMLAnchorElement>,
+    menuName: string
+  ) {
+    if (window.innerWidth <= 1060) {
+      event.preventDefault();
+
+      setOpenMobileSubmenu((current) =>
+        current === menuName ? null : menuName
+      );
+    }
+  }
+
   return (
     <>
       <div className="navbar-wrapper">
         {/* Yuxarı navbar */}
         <div className="navbar-main">
           <ul>
-            <li>
-              <a href="">Fiziki</a>
-            </li>
-            <li>
-              <a href="">Biznes</a>
-            </li>
-            <li>
-              <a href="">Invest</a>
-            </li>
-            <li>
-              <a href="">Private</a>
-            </li>
+            <li><a href="">Fiziki</a></li>
+            <li><a href="">Biznes</a></li>
+            <li><a href="">Invest</a></li>
+            <li><a href="">Private</a></li>
           </ul>
 
           <div className="navbar-container">
-            <span>'Birbank' brendi 'Kapital Bank' ASC-nin əmtəə nişanıdır.</span>
+            <span>
+              'Birbank' brendi 'Kapital Bank' ASC-nin əmtəə nişanıdır.
+            </span>
 
             <a href="" className="xidmet-button">
               <FaLocationDot className="location-icon" />
@@ -55,19 +64,52 @@ export default function Navbar() {
         </div>
 
         {/* Aşağı navbar */}
-        <div className="navbar-bottom-main">
+        <div
+          className={`navbar-bottom-main ${
+            isMenuOpen ? "mobile-menu-open" : ""
+          }`}
+        >
           <a href="">
             <img src={BirBankLogo} alt="Birbank Logo" />
           </a>
 
-          <ul>
+          {/* Hamburger */}
+          <button
+            className="hamburger"
+            onClick={() => {
+              setIsMenuOpen((current) => !current);
+              setOpenMobileSubmenu(null);
+            }}
+            aria-label="Menyunu aç və ya bağla"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {isMenuOpen ? "✕" : "☰"}
+          </button>
+
+          <ul id="mobile-navigation">
             <li>
               <a href="#">Kartlar</a>
             </li>
 
-            {/* Kreditlər Mega Menu */}
-            <li className="mega-menu-item">
-              <a href="#">Kreditlər</a>
+            {/* Kreditlər */}
+            <li
+              className={`mega-menu-item ${
+                openMobileSubmenu === "kreditler"
+                  ? "mobile-submenu-open"
+                  : ""
+              }`}
+            >
+              <a
+                href="#"
+                onClick={(event) =>
+                  toggleMobileSubmenu(event, "kreditler")
+                }
+                aria-expanded={openMobileSubmenu === "kreditler"}
+              >
+                Kreditlər
+                <span className="mobile-arrow">⌄</span>
+              </a>
 
               <div className="mega-menu">
                 <div className="mega-menu-content">
@@ -81,20 +123,44 @@ export default function Navbar() {
 
                   <div className="mega-menu-image-txt">
                     <div className="mega-menu-txt">
-                      <span className="mega-menu-title">Nağd pul krediti</span>
+                      <span className="mega-menu-title">
+                        Nağd pul krediti
+                      </span>
+
                       <span className="mega-menu-desc">
                         80000 AZN dək Nağd pul krediti
                       </span>
+
                       <button type="button">Sifariş et</button>
                     </div>
-                    <img src="/src/assets/img/money.png" alt="Kreditlər" />
+
+                    <img
+                      src="/src/assets/img/money.png"
+                      alt="Kreditlər"
+                    />
                   </div>
                 </div>
               </div>
             </li>
 
-            <li className="mega-menu-item">
-              <a href="#">Əmanətlər</a>
+            {/* Əmanətlər */}
+            <li
+              className={`mega-menu-item ${
+                openMobileSubmenu === "emanetler"
+                  ? "mobile-submenu-open"
+                  : ""
+              }`}
+            >
+              <a
+                href="#"
+                onClick={(event) =>
+                  toggleMobileSubmenu(event, "emanetler")
+                }
+                aria-expanded={openMobileSubmenu === "emanetler"}
+              >
+                Əmanətlər
+                <span className="mobile-arrow">⌄</span>
+              </a>
 
               <div className="mega-menu">
                 <div className="mega-menu-content">
@@ -107,40 +173,41 @@ export default function Navbar() {
 
                   <div className="mega-menu-image-txt">
                     <div className="mega-menu-txt">
-                      <span className="mega-menu-title">Depozit</span>
-                      <span className="mega-menu-desc">
-                        Yüksək faizlər əldə etməklə yanaşı, siz müqavilənin bitmə
-                        tarixinə 1 ay (30 təqvim günü) qalanadək depozit məbləğini
-                        artıra bilərsiniz.
+                      <span className="mega-menu-title">
+                        Depozit
                       </span>
+
+                      <span className="mega-menu-desc">
+                        Yüksək faizlər əldə etməklə yanaşı, siz müqavilənin
+                        bitmə tarixinə 1 ay (30 təqvim günü) qalanadək
+                        depozit məbləğini artıra bilərsiniz.
+                      </span>
+
                       <button type="button">Sifariş et</button>
                     </div>
-                    <img src="/src/assets/img/deposite.png" alt="deposite" />
+
+                    <img
+                      src="/src/assets/img/deposite.png"
+                      alt="Depozit"
+                    />
                   </div>
                 </div>
               </div>
             </li>
 
-            <li>
-              <a href="#">İstiqraz</a>
-            </li>
-            <li>
-              <a href="#">Pul köçürmələri</a>
-            </li>
-            <li>
-              <a href="#">Partnyorlar</a>
-            </li>
-            <li>
-              <a href="#">Kampaniyalar</a>
-            </li>
-            <li>
-              <a href="#">Xəbərlər</a>
-            </li>
+            <li><a href="#">İstiqraz</a></li>
+            <li><a href="#">Pul köçürmələri</a></li>
+            <li><a href="#">Partnyorlar</a></li>
+            <li><a href="#">Kampaniyalar</a></li>
+            <li><a href="#">Xəbərlər</a></li>
           </ul>
         </div>
       </div>
 
-      {/* Scroll zamanı yalnız aşağı navbar fixed olur */}
+      {/* Mobil və planşetdə navbar üçün boşluq */}
+      <div className="navbar-mobile-spacer"></div>
+
+      {/* Scroll zamanı görünən desktop navbar */}
       {isFixed && (
         <div className="navbar-bottom-main navbar-bottom-fixed">
           <a href="">
@@ -165,13 +232,21 @@ export default function Navbar() {
 
                   <div className="mega-menu-image-txt">
                     <div className="mega-menu-txt">
-                      <span className="mega-menu-title">Nağd pul krediti</span>
+                      <span className="mega-menu-title">
+                        Nağd pul krediti
+                      </span>
+
                       <span className="mega-menu-desc">
                         80000 AZN dək Nağd pul krediti
                       </span>
+
                       <button type="button">Sifariş et</button>
                     </div>
-                    <img src="/src/assets/img/money.png" alt="Kreditlər" />
+
+                    <img
+                      src="/src/assets/img/money.png"
+                      alt="Kreditlər"
+                    />
                   </div>
                 </div>
               </div>
@@ -191,15 +266,23 @@ export default function Navbar() {
 
                   <div className="mega-menu-image-txt">
                     <div className="mega-menu-txt">
-                      <span className="mega-menu-title">Depozit</span>
-                      <span className="mega-menu-desc">
-                        Yüksək faizlər əldə etməklə yanaşı, siz müqavilənin bitmə
-                        tarixinə 1 ay (30 təqvim günü) qalanadək depozit məbləğini
-                        artıra bilərsiniz.
+                      <span className="mega-menu-title">
+                        Depozit
                       </span>
+
+                      <span className="mega-menu-desc">
+                        Yüksək faizlər əldə etməklə yanaşı, siz müqavilənin
+                        bitmə tarixinə 1 ay (30 təqvim günü) qalanadək
+                        depozit məbləğini artıra bilərsiniz.
+                      </span>
+
                       <button type="button">Sifariş et</button>
                     </div>
-                    <img src="/src/assets/img/deposite.png" alt="deposite" />
+
+                    <img
+                      src="/src/assets/img/deposite.png"
+                      alt="Depozit"
+                    />
                   </div>
                 </div>
               </div>

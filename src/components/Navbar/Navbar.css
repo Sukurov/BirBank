@@ -1,4 +1,3 @@
-
 * {
   font-family: sans-serif;
   font-weight: 444;
@@ -14,7 +13,10 @@
   background-color: white;
 }
 
-/* Yuxarı navbar */
+/* =========================
+   YUXARI NAVBAR
+========================= */
+
 .navbar-main {
   width: 68%;
   height: 65px;
@@ -27,6 +29,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 0;
+  padding: 0;
 }
 
 .navbar-main ul li {
@@ -52,6 +56,7 @@
 }
 
 /* Sağ tərəf */
+
 .navbar-main .navbar-container {
   display: flex;
   gap: 30px;
@@ -70,14 +75,14 @@
 
 .navbar-main .navbar-container .xidmet-button {
   background-color: red;
-  width: 142px;
+  width: 180px;
   height: 30px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 6px;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.7rem;
   text-decoration: none;
   color: white;
 }
@@ -93,7 +98,10 @@
   font-size: 0.8rem;
 }
 
-/* Aşağı navbar */
+/* =========================
+   AŞAĞI NAVBAR
+========================= */
+
 .navbar-bottom-main {
   width: 68%;
   height: 80px;
@@ -144,7 +152,22 @@
   border-bottom-color: red;
 }
 
-/* Scroll zamanı sabit olan aşağı navbar */
+/* =========================
+   HAMBURGER
+========================= */
+
+.hamburger {
+  display: none;
+}
+
+.mobile-arrow {
+  display: none;
+}
+
+/* =========================
+   FIXED NAVBAR
+========================= */
+
 .navbar-bottom-fixed {
   position: fixed;
   top: 0;
@@ -169,7 +192,10 @@
   }
 }
 
-/* Mega menyu */
+/* =========================
+   MEGA MENYU
+========================= */
+
 .mega-menu {
   position: absolute;
   top: 100%;
@@ -195,6 +221,7 @@
 }
 
 /* Mega menyu məzmunu */
+
 .mega-menu-content {
   width: 68%;
   margin: 0 auto;
@@ -206,6 +233,7 @@
 }
 
 /* Sol tərəf */
+
 .mega-menu-links {
   flex: 0 0 400px;
   display: flex;
@@ -232,6 +260,7 @@
 }
 
 /* Sağ tərəf */
+
 .mega-menu-image-txt {
   flex: 1;
   display: flex;
@@ -287,4 +316,233 @@
   object-fit: cover;
   border-radius: 12px;
   display: block;
+}
+
+/* ==================================================
+   TABLET VƏ TELEFON
+   1060px və daha kiçik ekranlar
+================================================== */
+
+@media (max-width: 1060px) {
+  /* Yuxarı navbar gizlənir */
+
+  .navbar-main {
+    display: none;
+  }
+
+  /* Navbar ekranın yuxarısında sabit qalır */
+
+  .navbar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    z-index: 2000;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+  }
+
+  .navbar-bottom-main {
+    width: 90%;
+    height: 65px;
+    min-height: 65px;
+    position: relative;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    margin: 0 auto;
+  }
+
+  .navbar-bottom-main > a img {
+    width: 85px;
+  }
+
+  /* Hamburger düyməsi */
+
+  .hamburger {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: white;
+    padding: 5px;
+    background-color: red;
+    width: 40px;
+    border-radius: 5px;
+  }
+
+  /* Açılan əsas menyu */
+
+  .navbar-bottom-main > ul {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 75px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    background-color: white;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: auto;
+    margin: 0;
+    padding: 8px 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-radius: 0 0 10px 10px;
+    z-index: 2001;
+  }
+
+  /* Hamburger basıldıqda menyu açılır */
+
+  .navbar-bottom-main.mobile-menu-open > ul {
+    display: flex;
+    width: 100%;
+  }
+
+  /* Menyu elementləri */
+
+  .navbar-bottom-main > ul > li {
+    width: 100%;
+    height: auto;
+    min-height: 43px;
+    border-bottom: 1px solid #eee;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar-bottom-main > ul > li > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5px;
+    font-size: 14px;
+    border-bottom: none;
+  }
+
+  /* Alt menyu oxu */
+
+  .mobile-arrow {
+    display: inline-block;
+    font-size: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-submenu-open > a .mobile-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Mobil alt menyular */
+
+  .navbar-bottom-main .mega-menu {
+    display: none;
+    position: static;
+    width: 100%;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background-color: #f8f8fa;
+    border-top: 1px solid #eee;
+    transition: none;
+  }
+
+  /* Yalnız basılmış alt menyu açılır */
+
+  .navbar-bottom-main .mega-menu-item.mobile-submenu-open > .mega-menu {
+    display: block;
+  }
+
+  .mega-menu-content {
+    width: 100%;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    display: block;
+  }
+
+  .mega-menu-links {
+    flex: none;
+    gap: 0;
+    padding: 0;
+  }
+
+  .mega-menu-links h2 {
+    font-size: 15px;
+    margin: 8px 5px;
+  }
+
+  .mega-menu-links a {
+    display: block;
+    font-size: 13px;
+    padding: 9px 5px;
+  }
+
+  /* Reklam şəkli və mətn hissəsi gizlənir */
+
+  .mega-menu-image-txt {
+    display: none;
+  }
+
+  /* Telefon və planşetdə ikinci fixed navbar lazım deyil */
+
+  .navbar-bottom-fixed {
+    display: none;
+  }
+}
+
+/* ==================================================
+   TELEFON
+   800px və daha kiçik ekranlar
+================================================== */
+
+@media (max-width: 800px) {
+  .navbar-bottom-main {
+    width: 92%;
+  }
+
+  .navbar-bottom-main > a img {
+    width: 80px;
+  }
+
+  .hamburger {
+    font-size: 24px;
+  }
+
+  .navbar-bottom-main > ul {
+    padding: 6px 12px;
+  }
+
+  .navbar-bottom-main > ul > li {
+    min-height: 40px;
+  }
+
+  .navbar-bottom-main > ul > li > a {
+    font-size: 13px;
+    padding: 11px 5px;
+  }
+
+  .mega-menu-content {
+    padding: 6px 10px;
+  }
+
+  .mega-menu-links a {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+}
+
+/* Mobil navbarın tutduğu yeri qoruyur */
+
+.navbar-mobile-spacer {
+  display: none;
+}
+
+@media (max-width: 1060px) {
+  .navbar-mobile-spacer {
+    display: block;
+    width: 100%;
+    height: 65px;
+  }
 }

@@ -1,3 +1,8 @@
+
+/* =========================
+   ƏSAS HİSSƏ
+========================= */
+
 .slider-main {
   width: 100%;
   display: flex;
@@ -7,6 +12,7 @@
 .slider {
   width: 68%;
   max-width: 1400px;
+  box-sizing: border-box;
   padding: 40px 55px;
   background-color: #f5f5f7;
   border-radius: 20px;
@@ -14,11 +20,24 @@
   overflow: hidden;
 }
 
-/* Slider məzmunu */
+/* =========================
+   ƏSAS SLIDER
+========================= */
+
+.slider-hero {
+  width: 100%;
+  position: relative;
+}
+
 .slider-content {
+  width: 100%;
+  height: 320px;
+  min-height: 320px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 25px;
+  overflow: hidden;
 }
 
 .slider-content.slide-next {
@@ -34,7 +53,6 @@
     opacity: 0;
     transform: translateX(100px);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);
@@ -46,16 +64,19 @@
     opacity: 0;
     transform: translateX(-100px);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
-/* Mətn hissəsi */
+/* =========================
+   MƏTN HİSSƏSİ
+========================= */
+
 .slider-text {
   width: 45%;
+  min-width: 0;
 }
 
 .slider-text h1 {
@@ -63,6 +84,7 @@
   color: #222;
   margin-bottom: 20px;
   font-weight: 555;
+  line-height: 1.2;
 }
 
 .slider-text p {
@@ -70,6 +92,10 @@
   color: #666;
   margin-bottom: 25px;
   line-height: 1.5;
+}
+
+.slider-text p:empty {
+  display: none;
 }
 
 .slider-text .details-btn {
@@ -86,26 +112,39 @@
   gap: 8px;
 }
 
-/* Slider şəkli */
+/* =========================
+   SLIDER ŞƏKLİ
+========================= */
+
 .slider-image {
   width: 50%;
+  height: 320px;
+  min-width: 0;
+  min-height: 0;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
 .slider-image img {
+  display: block;
   width: 100%;
-  height: 320px;
+  height: 100%;
   object-fit: contain;
-  top: 0;
 }
 
-/* Sağ və sol oxlar */
+/* =========================
+   SAĞ VƏ SOL OXLAR
+========================= */
+
 .slider-arrow {
   position: absolute;
-  top: 200px;
+  top: 50%;
   transform: translateY(-50%);
   width: 42px;
   height: 42px;
-
   border: 1px solid #ddd;
   border-radius: 50%;
   background-color: white;
@@ -122,15 +161,18 @@
   color: white;
 }
 
-.left-arrow {   
-  left: 10px;
+.left-arrow {
+  left: -45px;
 }
 
 .right-arrow {
-  right: 10px;
+  right: -45px;
 }
 
-/* Bütün card-lar */
+/* =========================
+   BÜTÜN CARD-LAR
+========================= */
+
 .slider-cards {
   width: 100%;
   margin-top: 35px;
@@ -139,23 +181,26 @@
   gap: 20px;
 }
 
-/* Yuxarıda 2 card - 50% */
 .slider-cards-top {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-/* Aşağıda 3 card - eyni ölçüdə */
 .slider-cards-bottom {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-/* Card dizaynı */
+/* =========================
+   CARD DİZAYNI
+========================= */
+
 .slider-card-child {
   width: 100%;
+  min-height: 190px;
+  box-sizing: border-box;
   padding: 22px;
   background-color: white;
   border-radius: 15px;
@@ -164,9 +209,7 @@
   justify-content: space-between;
   gap: 12px;
   overflow: hidden;
-  transition:
-    transform 0.3s,
-    box-shadow 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
 }
 
@@ -176,87 +219,257 @@
 }
 
 .slider-card-child-txt {
-  width: 60%;
+  width: 64%;
+  min-width: 0;
 }
 
 .slider-card-child-txt span {
+  display: block;
   font-size: 20px;
   font-weight: bold;
   color: #222;
+  line-height: 1.3;
 }
 
 .slider-card-child-txt p {
   font-size: 14px;
   color: #666;
   margin-top: 12px;
+  margin-bottom: 0;
   line-height: 1.5;
 }
 
 .slider-card-child-img {
-  width: 40%;
+  width: 36%;
+  min-width: 80px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .slider-card-child-img img {
+  display: block;
   width: 100%;
+  max-width: 140px;
+  height: 135px;
   object-fit: contain;
-  top: -45px;
-  left: 25px;
-  position: absolute;
-}
-.slider-card-child-img .card-img3 {
-  top: -35px;
 }
 
-/* Orta ekran */
-@media (max-width: 900px) {
+/* =========================
+   TABLET
+   1060px və daha kiçik
+========================= */
+
+@media (max-width: 1060px) {
   .slider {
-    width: 95%;
-    padding: 30px;
+    width: 90%;
+    padding: 32px 40px;
   }
 
-  .slider-cards-top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .slider-content {
+    height: 280px;
+    min-height: 280px;
+    gap: 20px;
+  }
+
+  .slider-text h1 {
+    font-size: 32px;
+  }
+
+  .slider-text p {
+    font-size: 16px;
+  }
+
+  .slider-image {
+    height: 280px;
+  }
+
+  .left-arrow {
+    left: -32px;
+  }
+
+  .right-arrow {
+    right: -32px;
   }
 
   .slider-cards-bottom {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .slider-text h1 {
-    font-size: 30px;
+  .slider-card-child {
+    min-height: 180px;
+    padding: 18px;
+  }
+
+  .slider-card-child-txt span {
+    font-size: 18px;
+  }
+
+  .slider-card-child-txt p {
+    font-size: 13px;
+  }
+
+  .slider-card-child-img img {
+    height: 120px;
   }
 }
 
-/* Mobil ekran */
-@media (max-width: 600px) {
-  .slider-content {
-    flex-direction: column;
-    padding: 20px 0;
+/* =========================
+   TELEFON
+   800px və daha kiçik
+========================= */
+
+@media (max-width: 800px) {
+  .slider {
+    width: 92%;
+    padding: 25px 18px;
+    border-radius: 15px;
   }
 
-  .slider-text,
-  .slider-image {
+  .slider-content {
+    height: 390px;
+    min-height: 390px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .slider-text {
     width: 100%;
+    flex-shrink: 0;
   }
 
   .slider-text h1 {
-    font-size: 26px;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .slider-text p {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .slider-text .details-btn {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  .slider-image {
+    width: 100%;
+    height: 190px;
+    min-height: 190px;
+    flex-shrink: 0;
   }
 
   .slider-image img {
-    height: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Oxlar */
+
+  .slider-arrow {
+    width: 30px;
+    height: 30px;
+    top: auto;
+    bottom: 5px;
+    transform: none;
+    font-size: 12px;
+  }
+
+  .left-arrow {
+    left: 0;
+  }
+
+  .right-arrow {
+    right: 0;
+  }
+
+  /* Kartlar */
+
+  .slider-cards {
+    margin-top: 25px;
+    gap: 15px;
   }
 
   .slider-cards-top,
   .slider-cards-bottom {
     grid-template-columns: 1fr;
+    gap: 15px;
   }
 
   .slider-card-child {
-    min-height: 190px;
+    min-height: 160px;
+    padding: 18px;
+  }
+
+  .slider-card-child-txt {
+    width: 65%;
+  }
+
+  .slider-card-child-txt span {
+    font-size: 18px;
+  }
+
+  .slider-card-child-txt p {
+    font-size: 13px;
+  }
+
+  .slider-card-child-img {
+    width: 35%;
+  }
+
+  .slider-card-child-img img {
+    height: 120px;
+  }
+}
+
+/* =========================
+   ÇOX DAR TELEFONLAR
+   480px və daha kiçik
+========================= */
+
+@media (max-width: 480px) {
+  .slider {
+    width: 94%;
+    padding: 20px 14px;
+  }
+
+  .slider-content {
+    height: 370px;
+    min-height: 370px;
+  }
+
+  .slider-text h1 {
+    font-size: 21px;
+  }
+
+  .slider-text p {
+    font-size: 13px;
+  }
+
+  .slider-image {
+    height: 180px;
+    min-height: 180px;
+  }
+
+  .slider-card-child {
+    padding: 15px;
+    min-height: 150px;
+  }
+
+  .slider-card-child-txt span {
+    font-size: 16px;
+  }
+
+  .slider-card-child-txt p {
+    font-size: 12px;
+  }
+
+  .slider-card-child-img img {
+    height: 105px;
   }
 }

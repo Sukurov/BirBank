@@ -1,33 +1,55 @@
+
+/* =========================
+   ƏSAS HİSSƏ
+========================= */
+
 .card-offers-main {
   width: 100%;
   display: flex;
   padding: 40px 0;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
 }
+
 .card-offers-main .card-offers {
   width: 68%;
+  max-width: 1400px;
+  box-sizing: border-box;
   border-radius: 10px;
   padding: 35px;
   background-color: #25282b;
   display: flex;
   color: white;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  gap: 25px;
+  overflow: hidden;
 }
+
+/* MƏTN HİSSƏSİ */
+
 .card-offers-main .card-offers .card-text {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
+
 .card-offers-main .card-offers .card-text span {
   font-size: 2.2rem;
   max-width: 600px;
   font-weight: 444;
+  line-height: 1.2;
 }
+
 .card-offers-main .card-offers .card-text p {
   max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.6;
 }
+
 .card-offers-main .card-offers .card-text a {
   text-decoration: none;
   background-color: white;
@@ -38,25 +60,149 @@
   border-radius: 10px;
   height: 56px;
   width: 233px;
-  margin-top: 32px;
+  max-width: 100%;
+  margin-top: 12px;
   cursor: pointer;
   display: flex;
   align-items: center;
   color: black;
   justify-content: center;
   gap: 5px;
+  box-sizing: border-box;
 }
+
+/* ŞƏKİL HİSSƏSİ */
+
 .card-offers-main .card-offers .card-img {
+  flex: 0 1 45%;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   position: relative;
-  padding: 20px;
 }
 
 .card-offers-main .card-offers .card-img img {
-  width: 360px;
-  margin-left: 150px;
-  margin-bottom: -55px;
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
   object-fit: contain;
+  margin-bottom: -100px;
+}
+
+/* PLANŞET */
+
+/* =========================
+   PLANŞET
+========================= */
+
+@media (max-width: 1060px) {
+  .card-offers-main .card-offers {
+    width: 90%;
+    padding: 30px;
+    gap: 20px;
+  }
+
+  .card-offers-main .card-offers .card-text span {
+    font-size: 1.8rem;
+  }
+
+  .card-offers-main .card-offers .card-img {
+    flex-basis: 42%;
+  }
+}
+
+/* =========================
+   MOBİL
+========================= */
+
+@media (max-width: 850px) {
+  .card-offers-main {
+    padding: 30px 0;
+  }
+
+  .card-offers-main .card-offers {
+    width: 92%;
+    padding: 28px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .card-offers-main .card-offers .card-text {
+    width: 100%;
+    gap: 15px;
+  }
+
+  .card-offers-main .card-offers .card-text span {
+    font-size: 1.7rem;
+  }
+
+  .card-offers-main .card-offers .card-text p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .card-offers-main .card-offers .card-text a {
+    width: 200px;
+    height: 48px;
+    margin-top: 5px;
+    font-size: 14px;
+  }
+
+  .card-offers-main .card-offers .card-img {
+    width: 100%;
+    flex: none;
+    justify-content: center;
+  }
+
+  .card-offers-main .card-offers .card-img img {
+    width: 85%;
+    max-width: 320px;
+    margin-bottom: -40px;
+    margin-left: 0;
+  }
+}
+
+/* =========================
+   DAR TELEFON
+========================= */
+
+@media (max-width: 480px) {
+  .card-offers-main {
+    padding: 20px 0;
+  }
+
+  .card-offers-main .card-offers {
+    width: 92%;
+    padding: 22px 18px;
+    border-radius: 12px;
+    gap: 12px;
+  }
+
+  .card-offers-main .card-offers .card-text {
+    gap: 12px;
+  }
+
+  .card-offers-main .card-offers .card-text span {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .card-offers-main .card-offers .card-text p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .card-offers-main .card-offers .card-text a {
+    width: 175px;
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .card-offers-main .card-offers .card-img img {
+    width: 100%;
+    max-width: 270px;
+  }
 }

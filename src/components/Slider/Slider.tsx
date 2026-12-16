@@ -1,6 +1,10 @@
 import { useState } from "react";
 import "./Slider.css";
-import { FaChevronLeft, FaChevronRight, FaArrowRight } from "react-icons/fa6";
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaArrowRight,
+} from "react-icons/fa6";
 
 import starKart from "../../assets/img/star_kart.webp";
 import moneyCalendar from "../../assets/img/money_calendar.webp";
@@ -8,7 +12,14 @@ import card3 from "../../assets/img/card3_img.webp";
 import card4 from "../../assets/img/card4_img.webp";
 import card5 from "../../assets/img/card5_img.webp";
 
-const slides = [
+interface Slide {
+  title: string;
+  description?: string;
+  button: string;
+  image: string;
+}
+
+const slides: Slide[] = [
   {
     title: "Sehrli Dekabr",
     description: "Birbank-da təklifləri kəşf elə",
@@ -61,7 +72,7 @@ const slides = [
 
 export default function Slider() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState("next");
+  const [direction, setDirection] = useState<"next" | "prev">("next");
 
   // Növbəti slayd
   function nextSlide() {
@@ -80,56 +91,68 @@ export default function Slider() {
   return (
     <div className="slider-main">
       <div className="slider">
-        {/* Slider məzmunu */}
-        <div
-          key={activeIndex}
-          className={`slider-content ${
-            direction === "next" ? "slide-next" : "slide-prev"
-          }`}
-        >
-          <div className="slider-text">
-            <h1>{activeSlide.title}</h1>
-            <p>{activeSlide.description}</p>
 
-            <button className="details-btn">
-              {activeSlide.button}
-              <FaArrowRight />
-            </button>
+        {/* Əsas slider hissəsi */}
+        <div className="slider-hero">
+          <div
+            key={activeIndex}
+            className={`slider-content ${
+              direction === "next" ? "slide-next" : "slide-prev"
+            }`}
+          >
+            <div className="slider-text">
+              <h1>{activeSlide.title}</h1>
+
+              <p>{activeSlide.description}</p>
+
+              <button className="details-btn" type="button">
+                {activeSlide.button}
+                <FaArrowRight />
+              </button>
+            </div>
+
+            <div className="slider-image">
+              <img
+                src={activeSlide.image}
+                alt={activeSlide.title}
+              />
+            </div>
           </div>
 
-          <div className="slider-image">
-            <img src={activeSlide.image} alt={activeSlide.title} />
-          </div>
+          {/* Sol ox */}
+          <button
+            className="slider-arrow left-arrow"
+            onClick={prevSlide}
+            aria-label="Əvvəlki slayd"
+            type="button"
+          >
+            <FaChevronLeft />
+          </button>
+
+          {/* Sağ ox */}
+          <button
+            className="slider-arrow right-arrow"
+            onClick={nextSlide}
+            aria-label="Növbəti slayd"
+            type="button"
+          >
+            <FaChevronRight />
+          </button>
         </div>
 
-        {/* Sol ox */}
-        <button
-          className="slider-arrow left-arrow"
-          onClick={prevSlide}
-          aria-label="Əvvəlki slayd"
-        >
-          <FaChevronLeft />
-        </button>
-
-        {/* Sağ ox */}
-        <button
-          className="slider-arrow right-arrow"
-          onClick={nextSlide}
-          aria-label="Növbəti slayd"
-        >
-          <FaChevronRight />
-        </button>
-
-        {/* Aşağıdakı 5 card */}
+        {/* Kartlar */}
         <div className="slider-cards">
+
           {/* Yuxarıda 2 card */}
           <div className="slider-cards-top">
+
             <div className="slider-card-child">
               <div className="slider-card-child-txt">
                 <span>Birbank Star kartı</span>
+
                 <p>
-                  Üstünlüklərlə dolu bu kartla ürəyincə xərclə, məbləği ay sonu
-                  geri qaytardıqda əlavə heç nə ödəmə.
+                  Üstünlüklərlə dolu bu kartla ürəyincə xərclə,
+                  məbləği ay sonu geri qaytardıqda əlavə heç nə ödəmə.
                 </p>
               </div>
 
@@ -141,9 +164,10 @@ export default function Slider() {
             <div className="slider-card-child">
               <div className="slider-card-child-txt">
                 <span>Birbank Cashback kartı</span>
+
                 <p>
-                  Hər alış-verişində keşbek qazan, xərclədikcə daha çox üstünlük
-                  əldə et.
+                  Hər alış-verişində keşbek qazan, xərclədikcə
+                  daha çox üstünlük əldə et.
                 </p>
               </div>
 
@@ -151,16 +175,19 @@ export default function Slider() {
                 <img src={moneyCalendar} alt="Cashback kartı" />
               </div>
             </div>
+
           </div>
 
           {/* Aşağıda 3 card */}
           <div className="slider-cards-bottom">
+
             <div className="slider-card-child">
               <div className="slider-card-child-txt">
                 <span>İstiqraz</span>
+
                 <p>
-                  Yüksək gəlirli və etibarlı, istiqrazlarımıza yatırım etməklə
-                  daha çox gəlir qazana bilərsən.
+                  Yüksək gəlirli və etibarlı istiqrazlarımıza
+                  yatırım etməklə daha çox gəlir qazana bilərsən.
                 </p>
               </div>
 
@@ -168,7 +195,7 @@ export default function Slider() {
                 <img
                   className="card-img3"
                   src={card3}
-                  alt="Birbank üstünlükləri"
+                  alt="Birbank istiqraz"
                 />
               </div>
             </div>
@@ -176,29 +203,41 @@ export default function Slider() {
             <div className="slider-card-child">
               <div className="slider-card-child-txt">
                 <span>Depozit</span>
+
                 <p>
-                  Birbank tətbiqi ilə depozit yatır, gəlirini yüksək faizlə
-                  artır
+                  Birbank tətbiqi ilə depozit yatır,
+                  gəlirini yüksək faizlə artır.
                 </p>
               </div>
 
               <div className="slider-card-child-img">
-                <img className="card-img3" src={card4} alt="Birbank Miles" />
+                <img
+                  className="card-img3"
+                  src={card4}
+                  alt="Birbank depozit"
+                />
               </div>
             </div>
 
             <div className="slider-card-child">
               <div className="slider-card-child-txt">
                 <span>Birbank Kartı</span>
+
                 <p>
-                  Bu kart sənə bol-bol bonus, ödənişlərinə rahatlıq gətirəcək
+                  Bu kart sənə bol-bol bonus,
+                  ödənişlərinə rahatlıq gətirəcək.
                 </p>
               </div>
 
               <div className="slider-card-child-img">
-                <img className="card-img3" src={card5} alt="Birbank Taksit" />
+                <img
+                  className="card-img3"
+                  src={card5}
+                  alt="Birbank kartı"
+                />
               </div>
             </div>
+
           </div>
         </div>
       </div>

@@ -1,19 +1,26 @@
 
+/* =========================
+   ƏSAS HİSSƏ
+========================= */
+
 .main-calc {
   width: 100%;
   padding: 45px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-sizing: border-box;
 }
 
 /* Üst hissə */
+
 .calc-top {
   width: 68%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 20px 0;
+  box-sizing: border-box;
 }
 
 .calc-top > span {
@@ -27,6 +34,7 @@
   padding: 5px;
   background: #f3f3f5;
   border-radius: 9px;
+  flex-shrink: 0;
 }
 
 .kredit-sellect button {
@@ -38,6 +46,7 @@
   color: #9496ac;
   font-size: 0.95rem;
   font-weight: 555;
+  white-space: nowrap;
 }
 
 .kredit-sellect button.active {
@@ -45,7 +54,8 @@
   color: white;
 }
 
-/* Əsas hissə */
+/* ƏSAS HİSSƏ */
+
 .calc-grey-div {
   width: 68%;
   padding: 36px;
@@ -53,11 +63,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 30px;
   border-radius: 12px;
   box-sizing: border-box;
 }
 
 /* Sol hissə */
+
 .hesabla {
   flex: 1;
   min-width: 0;
@@ -73,6 +85,7 @@
 }
 
 /* Range hissələri */
+
 .calc-input-group {
   width: 85%;
   display: flex;
@@ -85,6 +98,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 
 .calc-label label {
@@ -96,6 +110,7 @@
   font-size: 1.15rem;
   font-weight: 600;
   color: #25282b;
+  white-space: nowrap;
 }
 
 .calc-range {
@@ -136,7 +151,8 @@
   color: #9496ac;
 }
 
-/* Sağ nəticə kartı */
+/* SAĞ NƏTİCƏ KARTI */
+
 .hesabla-netice {
   width: 40%;
   flex-shrink: 0;
@@ -175,6 +191,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .hesabla-netice-top-txt span {
@@ -209,6 +226,7 @@
   background-color: #ec3342;
   font-size: 0.95rem;
   font-weight: 555;
+  box-sizing: border-box;
 }
 
 .hesabla-netice-bottom-txt {
@@ -228,11 +246,14 @@
   color: #777;
 }
 
-/* Planşet */
-@media (max-width: 1100px) {
+/* =========================
+   PLANŞET
+========================= */
+
+@media (max-width: 1060px) {
   .calc-top,
   .calc-grey-div {
-    width: 85%;
+    width: 90%;
   }
 
   .calc-grey-div {
@@ -244,18 +265,26 @@
     width: 40%;
     padding: 22px;
   }
+
+  .calc-input-group {
+    width: 95%;
+  }
 }
 
-/* Mobil */
-@media (max-width: 900px) {
+/* =========================
+   MOBİL
+========================= */
+
+@media (max-width: 850px) {
   .calc-top,
   .calc-grey-div {
-    width: 90%;
+    width: 92%;
   }
 
   .calc-grey-div {
     flex-direction: column;
     align-items: stretch;
+    gap: 30px;
   }
 
   .hesabla,
@@ -268,6 +297,10 @@
   }
 }
 
+/* =========================
+   TELEFON
+========================= */
+
 @media (max-width: 600px) {
   .main-calc {
     padding: 30px 0;
@@ -277,14 +310,96 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
+    padding: 15px 0;
   }
 
   .calc-top > span {
     font-size: 1.6rem;
   }
 
-  .calc-grey-div,
+  .kredit-sellect {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .kredit-sellect button {
+    flex: 1;
+    padding: 11px 8px;
+    font-size: 0.85rem;
+  }
+
+  .calc-grey-div {
+    padding: 20px;
+    gap: 25px;
+  }
+
+  .calc-title {
+    font-size: 1.2rem;
+  }
+
+  .calc-label label {
+    font-size: 0.85rem;
+  }
+
+  .calc-label strong {
+    font-size: 1rem;
+  }
+
+  .calc-input-group {
+    gap: 12px;
+  }
+
   .hesabla-netice {
     padding: 20px;
+  }
+
+  .hesabla-netice-top {
+    gap: 12px;
+  }
+
+  .hesabla-netice-img-div {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hesabla-netice-top-txt span:first-child {
+    font-size: 1.4rem;
+  }
+}
+
+/* =========================
+   DAR TELEFON
+========================= */
+
+@media (max-width: 480px) {
+  .calc-top,
+  .calc-grey-div {
+    width: 92%;
+  }
+
+  .calc-grey-div {
+    padding: 15px;
+  }
+
+  .calc-top > span {
+    font-size: 1.4rem;
+  }
+
+  .calc-label {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .hesabla-netice {
+    padding: 15px;
+  }
+
+  .hesabla-netice-top-txt span:first-child {
+    font-size: 1.2rem;
+  }
+
+  .hesabla-netice-bottom a {
+    height: 46px;
   }
 }

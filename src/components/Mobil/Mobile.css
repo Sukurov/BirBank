@@ -1,24 +1,36 @@
+
 .mobile-main {
   width: 100%;
   min-height: 400px;
   height: auto;
+  box-sizing: border-box;
   display: flex;
   justify-content: flex-start;
   align-items: center;
   font-size: 2rem;
   flex-direction: column;
   gap: 30px;
-  padding-top: 100px;
+  padding: 100px 20px 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
+
 .mobile-main > span {
   max-width: 600px;
   text-align: center;
   font-weight: 555;
   font-size: 3.5rem;
+  line-height: 1.2;
 }
+
+.mobile-main > h6 {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
 .mobile-main .mobile-download {
   display: flex;
   justify-content: center;
@@ -26,11 +38,13 @@
   gap: 30px;
   padding: 20px;
 }
+
 .mobile-main .mobile-download .app-store {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
+
 .mobile-main .mobile-download .app-store .app-store-black-div {
   padding: 15px 20px;
   background: #25282b;
@@ -41,6 +55,13 @@
   align-items: center;
   cursor: pointer;
 }
+
+.mobile-main .mobile-download .app-store .app-store-black-div img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
 .mobile-main
   .mobile-download
   .app-store
@@ -63,6 +84,7 @@
   color: white;
   text-align: left;
 }
+
 .mobile-main
   .mobile-download
   .app-store
@@ -72,14 +94,19 @@
   font-size: 0.9rem;
   font-weight: 444;
 }
+
 .mobile-main .mobile-download .qr-scane {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-shrink: 0;
 }
+
 .mobile-main .mobile-download .qr-scane img {
   width: 150px;
+  max-width: 100%;
 }
+
 .mobile-main .mobile-birbank {
   width: 100%;
   display: flex;
@@ -88,8 +115,11 @@
   position: relative;
   z-index: 2;
 }
+
 .mobile-main .mobile-birbank img {
   width: 360px;
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -109,4 +139,180 @@
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* =========================
+   TABLET
+   1060px və daha kiçik
+========================= */
+
+@media (max-width: 1060px) {
+  .mobile-main {
+    padding-top: 75px;
+    gap: 25px;
+  }
+
+  .mobile-main > span {
+    max-width: 550px;
+    font-size: 2.8rem;
+  }
+
+  .mobile-main .mobile-download {
+    gap: 25px;
+  }
+
+  .mobile-main .mobile-download .qr-scane img {
+    width: 130px;
+  }
+
+  .mobile-main .mobile-birbank img {
+    width: 320px;
+  }
+}
+
+/* =========================
+   TELEFON
+   800px və daha kiçik
+========================= */
+
+@media (max-width: 800px) {
+  .mobile-main {
+    min-height: auto;
+    padding: 55px 18px 0;
+    gap: 18px;
+  }
+
+  .mobile-main > span {
+    max-width: 500px;
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  .mobile-main > h6 {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .mobile-main .mobile-download {
+    width: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: 18px;
+    padding: 10px 0;
+  }
+
+  .mobile-main .mobile-download .app-store {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .mobile-main .mobile-download .app-store .app-store-black-div {
+    flex: 1;
+    max-width: 220px;
+    padding: 12px 10px;
+    gap: 10px;
+  }
+
+  .mobile-main .mobile-download .app-store .app-store-black-div img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .mobile-main
+    .mobile-download
+    .app-store
+    .app-store-black-div
+    .app-store-black-div-txt
+    span {
+    font-size: 13px;
+  }
+
+  .mobile-main
+    .mobile-download
+    .app-store
+    .app-store-black-div
+    .app-store-black-div-txt
+    span:nth-child(2) {
+    font-size: 10px;
+  }
+
+  .mobile-main .mobile-download .qr-scane img {
+    width: 110px;
+  }
+
+  .mobile-main .mobile-birbank img {
+    width: 300px;
+  }
+
+  .mobile-main .backgorund-img img {
+    width: 130%;
+    max-width: none;
+  }
+}
+
+/* =========================
+   DAR TELEFONLAR
+   480px və daha kiçik
+========================= */
+
+@media (max-width: 480px) {
+  .mobile-main {
+    padding: 45px 14px 0;
+    gap: 15px;
+  }
+
+  .mobile-main > span {
+    font-size: 1.65rem;
+  }
+
+  .mobile-main > h6 {
+    font-size: 12px;
+  }
+
+  .mobile-main .mobile-download {
+    gap: 15px;
+  }
+
+  .mobile-main .mobile-download .app-store {
+    gap: 8px;
+  }
+
+  .mobile-main .mobile-download .app-store .app-store-black-div {
+    padding: 10px 7px;
+    gap: 7px;
+    border-radius: 8px;
+  }
+
+  .mobile-main .mobile-download .app-store .app-store-black-div img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-main
+    .mobile-download
+    .app-store
+    .app-store-black-div
+    .app-store-black-div-txt
+    span {
+    font-size: 11px;
+  }
+
+  .mobile-main
+    .mobile-download
+    .app-store
+    .app-store-black-div
+    .app-store-black-div-txt
+    span:nth-child(2) {
+    font-size: 9px;
+  }
+
+  .mobile-main .mobile-download .qr-scane img {
+    width: 90px;
+  }
+
+  .mobile-main .mobile-birbank img {
+    width: 260px;
+  }
 }
