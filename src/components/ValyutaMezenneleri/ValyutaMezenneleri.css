@@ -1,0 +1,226 @@
+.valyuta_main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  /* background: #f5f5f5; */
+  padding-bottom: 80px;
+}
+
+.valyuta_main .valyuta {
+  width: 68%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.services-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #222;
+}
+
+.valyuta-later-child {
+  background: #eaeaec80;
+  padding: 35px;
+  border-radius: 16px;
+}
+
+.alis_satis_main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.alis_satis_main h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.alis-satis-buttons {
+  display: flex;
+  background: #f1f1f1;
+  border-radius: 25px;
+  padding: 4px;
+}
+
+.alis-satis-buttons button {
+  padding: 10px 28px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: transparent;
+  color: #333;
+  font-size: 14px;
+  transition: 0.3s;
+  background-color: rgba(203, 203, 203, 0.37);
+}
+
+.alis-satis-buttons button.active {
+  background: black;
+  color: white;
+}
+
+.alis-satis-buttons span {
+  padding: 10px 25px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.alis-satis-buttons .active {
+  background: #e4002b;
+  color: white;
+}
+
+.currency-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.currency-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.currency-table th {
+  color: #888;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 15px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.currency-table td {
+  padding: 18px 10px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+}
+
+.currency-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.currency-name img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.currency-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.currency-bottom span {
+  font-size: 13px;
+  color: #777;
+}
+
+.currency-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #e4002b;
+  font-weight: 600;
+}
+
+.currency-bottom a img {
+  width: 18px;
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+  background: #eaeaec80;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.service-card-text {
+  padding: 22px 20px 10px;
+}
+
+.service-card h3 {
+  font-size: 1.6rem;
+  font-weight: 555;
+  margin: 0 0 12px;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.service-image {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .valyuta_main .valyuta {
+    width: 90%;
+  }
+
+  .service-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .valyuta_main .valyuta {
+    width: 95%;
+  }
+
+  .valyuta-later-child {
+    padding: 20px 12px;
+  }
+
+  .alis_satis_main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .currency-table {
+    overflow-x: auto;
+  }
+
+  .currency-table table {
+    min-width: 550px;
+  }
+
+  .service-cards {
+    grid-template-columns: 1fr;
+  }
+}

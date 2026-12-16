@@ -1,0 +1,177 @@
+.footer-main {
+  width: 100%;
+  background-color: #25282b;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-main .footer-main-2 {
+  width: 68%;
+  max-width: 1400px;
+  padding: 40px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 35px;
+}
+
+/* Logo */
+.footer-logo {
+  flex: 0 0 170px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.footer-logo img {
+  width: 220px;
+}
+
+/* Menyu */
+.footer-main .footer-main-2 nav {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20px;
+}
+
+.footer-main .footer-main-2 nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 25px;
+  column-gap: 25px;
+  margin: 0;
+  padding: 0;
+  padding-left: 30px;
+}
+
+.footer-main .footer-main-2 nav ul li {
+  list-style: none;
+}
+.footer-main .footer-main-2 nav ul li:nth-child(15) {
+  padding: 0 15px;
+}
+.footer-main .footer-main-2 nav ul li:nth-child(12) {
+  padding: 0 15px;
+}
+.footer-main .footer-main-2 nav ul li:nth-child(9) {
+  padding: 0 15px;
+}
+.footer-main .footer-main-2 nav ul li:nth-child(6) {
+  padding: 0 15px;
+}
+.footer-main .footer-main-2 nav ul li:nth-child(3) {
+  padding: 0 15px;
+}
+.footer-main .footer-main-2 nav ul li a {
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  transition: 0.3s;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.footer-main .footer-main-2 nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* App Store və Google Play */
+.mobile-download {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.app-store {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-store-black-div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 165px;
+  height: 55px;
+  padding: 7px 10px;
+  box-sizing: border-box;
+  background: transparent;
+  color: white;
+  border: 1.5px solid white;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.app-store-black-div img {
+  width: 25px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.app-store-black-div-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-store-black-div-txt span:first-child {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.app-store-black-div-txt span:last-child {
+  font-size: 10px;
+  color: white;
+}
+
+/* QR kod */
+.qr-scane {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.qr-scane img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.footer-end {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.394);
+  display: flex;
+  padding-top: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-end p{
+    color: white;
+    font-size: 0.8rem;
+}
+.footer-end .footer-end-rigth{
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.footer-end .footer-end-rigth a{
+    color: white;
+}.footer-end .footer-end-rigth a:nth-child(2){
+    color: red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 555;
+}
+.footer-end .footer-end-rigth img{
+    width: 25px;
+}
+.footer-end .footer-end-rigth .footer-icon{
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./App.css";
 
@@ -10,6 +9,8 @@ import LoanCalculator from "./components/LoanCalculator/LoanCalculator";
 import CardOffers from "./components/CardOffers/CardOffers";
 import ServiceOffers from "./components/ServiceOffers/ServiceOffers.tsx";
 import Xeberler from "./components/Xeberler/Xeberler.tsx";
+import ValyutaMezenneleri from "./components/ValyutaMezenneleri/ValyutaMezenneleri.tsx";
+import Footer from "./components/Footer/Footer.tsx";
 
 import BirBankLogo from "./assets/img/birbank_logo2.png";
 
@@ -17,18 +18,18 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-  document.body.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
 
-  const timer = setTimeout(() => {
-    setLoading(false);
-    document.body.style.overflow = "auto";
-  }, 3000);
+    const timer = setTimeout(() => {
+      setLoading(false);
+      document.body.style.overflow = "auto";
+    }, 3000);
 
-  return () => {
-    clearTimeout(timer);
-    document.body.style.overflow = "auto";
-  };
-}, []);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = "auto";
+    };
+  }, []);
 
   return (
     <>
@@ -36,7 +37,7 @@ function App() {
         <div className="loading-screen">
           <div className="loading-logo">
             <img src={BirBankLogo} alt="Birbank logo" />
-            <span>BirBank</span>
+            <span>BirBank.az</span>
           </div>
         </div>
       )}
@@ -51,6 +52,8 @@ function App() {
           <CardOffers />
           <ServiceOffers />
           <Xeberler />
+          <ValyutaMezenneleri />
+          <Footer />
         </div>
       </div>
     </>
