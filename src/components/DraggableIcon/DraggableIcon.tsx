@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import "./DraggableIcon.css";
 import { TbMan } from "react-icons/tb";
-
+import chatIconFixed from "../../assets/img/chat_icon_fiksed.svg";
 
 export default function DraggableIcon() {
   const [leftPosition, setLeftPosition] = useState({
@@ -62,13 +61,12 @@ export default function DraggableIcon() {
         }}
         onMouseDown={handleMouseDown}
       >
-        <TbMan style={{scale:"1.3"}} />
-
+        <TbMan style={{ scale: "1.3" }} />
       </div>
 
       {/* Sağ aşağıdakı sabit icon */}
       <div className="fixed-icon">
-        <img src="/src/assets/img/chat_icon_fiksed.svg" alt="Fixed icon" />
+        <img src={chatIconFixed} alt="Fixed icon" />
       </div>
     </>
   );
