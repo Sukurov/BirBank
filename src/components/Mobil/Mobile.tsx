@@ -1,6 +1,12 @@
 
 import "./Mobile.css";
 
+import AppStore from "../../assets/img/app-store.svg";
+import GooglePlay from "../../assets/img/google_play.svg";
+import AppQR from "../../assets/img/app_qr.webp";
+import MobileBirbank from "../../assets/img/mobile_birbank.webp";
+import MobileBackground from "../../assets/img/mobile_img_backround.png";
+
 function Mobile() {
   return (
     <div className="mobile-main">
@@ -11,7 +17,7 @@ function Mobile() {
       <div className="mobile-download">
         <div className="app-store">
           <div className="app-store-black-div">
-            <img src="/src/assets/img/app-store.svg" alt="" />
+            <img src={AppStore} alt="App Store" />
             <div className="app-store-black-div-txt">
               <span>App Store</span>
               <span>mobil tətbiqi yüklə</span>
@@ -19,7 +25,7 @@ function Mobile() {
           </div>
 
           <div className="app-store-black-div">
-            <img src="/src/assets/img/google_play.svg" alt="" />
+            <img src={GooglePlay} alt="Google Play" />
             <div className="app-store-black-div-txt">
               <span>Google Play</span>
               <span>mobil tətbiqi yüklə</span>
@@ -28,16 +34,16 @@ function Mobile() {
         </div>
 
         <div className="qr-scane">
-          <img src="/src/assets/img/app_qr.webp" alt="" />
+          <img src={AppQR} alt="QR kod" />
         </div>
       </div>
 
       <div className="mobile-birbank">
-        <img src="/src/assets/img/mobile_birbank.webp" alt="" />
+        <img src={MobileBirbank} alt="Birbank mobil tətbiqi" />
       </div>
 
       <div className="backgorund-img">
-        <img src="/src/assets/img/mobile_img_backround.png" alt="" />
+        <img src={MobileBackground} alt="" />
       </div>
     </div>
   );
