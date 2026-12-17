@@ -1,4 +1,8 @@
 import "./Xeberler.css";
+import arrowRightRedIcon from "../../assets/img/arrow_right_red_icon.svg";
+import birbankBiznesKartiImg from "../../assets/img/Birbank_Biznes_karti_sifarisi_new.png";
+import sehrliDekabrImg from "../../assets/img/Sehrli_dekabr_new.png";
+import nagdKreditTarixiImg from "../../assets/img/Nagd_kredit_tarixi_new.png";
 
 function Xeberler() {
   return (
@@ -8,14 +12,14 @@ function Xeberler() {
           <span>Xəbərlər</span>
           <a href="">
             Bütün xəbərlər
-            <img src="/src/assets/img/arrow_right_red_icon.svg" alt="" />
+            <img src={arrowRightRedIcon} alt="" />
           </a>
         </div>
 
         <div className="new-later-child">
           <div className="news-card">
             <div className="news-card-img">
-              <img src="/src/assets/img/Birbank_Biznes_karti_sifarisi_new.png" alt="Xəbər" />
+              <img src={birbankBiznesKartiImg} alt="Xəbər" />
             </div>
             <div className="news-card-text">
               <span>Birbank Biznes kredit kartı artıq Birbank tətbiqində </span>
@@ -25,7 +29,7 @@ function Xeberler() {
 
           <div className="news-card">
             <div className="news-card-img">
-              <img src="/src/assets/img/Sehrli_dekabr_new.png" alt="Xəbər" />
+              <img src={sehrliDekabrImg} alt="Xəbər" />
             </div>
             <div className="news-card-text">
               <span>“Sehrli Dekabr”da Böl-ödə ilə 6 ayadək komissiyasız ödəniş imkanı</span>
@@ -35,7 +39,7 @@ function Xeberler() {
 
           <div className="news-card">
             <div className="news-card-img">
-              <img src="/src/assets/img/Nagd_kredit_tarixi_new.png" alt="Xəbər" />
+              <img src={nagdKreditTarixiImg} alt="Xəbər" />
             </div>
             <div className="news-card-text">
               <span>Kredit ödənişinin tarixini özünüzə uyğun seçin – yeni imkan Birbank-da</span>
