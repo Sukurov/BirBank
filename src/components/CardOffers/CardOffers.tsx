@@ -1,5 +1,6 @@
-
 import "./CardOffers.css";
+import arrowRightIcon from "../../assets/img/arrow_right_black_icon.svg";
+import birbankCardsAll from "../../assets/img/birbank_cards_all.webp";
 
 function CardOffers() {
   return (
@@ -18,15 +19,12 @@ function CardOffers() {
 
           <a href="">
             Daha ətraflı
-            <img
-              src="/src/assets/img/arrow_right_black_icon.svg"
-              alt=""
-            />
+            <img src={arrowRightIcon} alt="" />
           </a>
         </div>
 
         <div className="card-img">
-          <img src="/src/assets/img/birbank_cards_all.webp" alt="" />
+          <img src={birbankCardsAll} alt="" />
         </div>
       </div>
     </div>
