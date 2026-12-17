@@ -65,19 +65,21 @@
 
 .news-main .new .news-card-img {
   width: 100%;
-  height: 400px;
+  height: auto;
   overflow: hidden;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
+  background-color: #f7f7f7; /* Şəkil çərçivədən dar olsa yanlarında/altında səliqəli fon qalır */
   cursor: pointer;
 }
 
 .news-main .new .news-card-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
+
 
 .news-main .new .news-card-text {
   display: flex;
@@ -94,4 +96,75 @@
 .news-main .new .news-card-text p {
   font-size: 0.9rem;
   color: #666;
+}
+/* Kiçik noutbuk və böyük planşetlər (1200px və aşağı) */
+@media (max-width: 1200px) {
+  .news-main .new {
+    width: 82%;
+  }
+
+  .news-main .new .news-card-img {
+    height: 320px;
+  }
+}
+
+/* Planşetlər (992px və aşağı) */
+@media (max-width: 992px) {
+  .news-main {
+    padding-bottom: 70px;
+  }
+
+  .news-main .new {
+    width: 90%;
+    gap: 28px;
+  }
+
+  .news-main .new .new-later-child {
+    flex-wrap: wrap;
+  }
+
+  .news-main .new .news-card {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 260px;
+  }
+
+  .news-main .new .news-card-img {
+    height: 260px;
+  }
+}
+
+/* Mobil cihazlar (600px və aşağı) */
+@media (max-width: 600px) {
+  .news-main {
+    padding-bottom: 50px;
+  }
+
+  .news-main .new {
+    width: 92%;
+    gap: 20px;
+  }
+
+  .news-main .new .new-top span {
+    font-size: 1.5rem;
+  }
+
+  .news-main .new .new-later-child {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .news-main .new .news-card {
+    flex: none;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .news-main .new .news-card-img {
+    height: 220px;
+  }
+
+  .news-main .new .news-card-text {
+    padding: 16px;
+    gap: 12px;
+  }
 }

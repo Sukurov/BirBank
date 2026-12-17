@@ -187,40 +187,115 @@
   margin-top: auto;
 }
 
+/* Kiçik noutbuk və geniş planşetlər (1200px və aşağı) */
+@media (max-width: 1200px) {
+  .valyuta_main .valyuta {
+    width: 82%;
+  }
+
+  .valyuta-later-child {
+    padding: 28px;
+  }
+
+  .service-card h3 {
+    font-size: 1.35rem;
+  }
+}
+
+/* Planşetlər (900px və aşağı) */
 @media (max-width: 900px) {
+  .valyuta_main {
+    padding-bottom: 60px;
+  }
+
   .valyuta_main .valyuta {
     width: 90%;
+    gap: 20px;
+  }
+
+  .services-title {
+    font-size: 26px;
+  }
+
+  .valyuta-later-child {
+    padding: 24px 20px;
   }
 
   .service-cards {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* 3 kartlı grid-də 3-cü kartın tək qalıb yan boşluq yaratmaması üçün */
+  .service-cards .service-card:last-child {
+    grid-column: 1 / -1;
   }
 }
 
+/* Mobil cihazlar (600px və aşağı) */
 @media (max-width: 600px) {
+  .valyuta_main {
+    padding-bottom: 48px;
+  }
+
   .valyuta_main .valyuta {
-    width: 95%;
+    width: 94%;
+    gap: 18px;
+  }
+
+  .services-title {
+    font-size: 22px;
   }
 
   .valyuta-later-child {
-    padding: 20px 12px;
+    padding: 18px 14px;
+    border-radius: 12px;
   }
 
   .alis_satis_main {
     align-items: flex-start;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
+    margin-bottom: 20px;
   }
 
-  .currency-table {
-    overflow-x: auto;
+  .alis_satis_main h2 {
+    font-size: 20px;
+  }
+
+  .alis-satis-buttons button {
+    padding: 8px 20px;
   }
 
   .currency-table table {
-    min-width: 550px;
+    min-width: 430px;
+  }
+
+  .currency-table th,
+  .currency-table td {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  .currency-name img {
+    width: 24px;
+    height: 24px;
   }
 
   .service-cards {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .service-cards .service-card:last-child {
+    grid-column: auto;
+  }
+
+  .service-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .service-image {
+    height: 150px;
   }
 }

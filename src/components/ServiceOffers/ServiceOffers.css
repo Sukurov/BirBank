@@ -121,3 +121,98 @@
     border-radius: 4px;
     cursor: pointer;
 }
+/* Kiçik noutbuk və böyük planşetlər (1200px və aşağı) */
+@media (max-width: 1200px) {
+  .ServiceOffers_main .ServiceOffers {
+    width: 82%;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt span {
+    font-size: 2rem;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_img img {
+    width: 200px;
+    transform: translateX(30px);
+  }
+}
+
+/* Planşetlər (992px və aşağı) */
+@media (max-width: 992px) {
+  .ServiceOffers_main {
+    padding-bottom: 80px;
+  }
+
+  .ServiceOffers_main .ServiceOffers {
+    width: 90%;
+    flex-direction: column;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol {
+    width: 100%;
+    flex-shrink: 1;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sag {
+    width: 100%;
+    min-height: 300px;
+    padding: 32px;
+  }
+}
+
+/* Mobil cihazlar (600px və aşağı) */
+@media (max-width: 600px) {
+  .ServiceOffers_main {
+    padding-top: 24px;
+    padding-bottom: 60px;
+  }
+
+  .ServiceOffers_main .ServiceOffers {
+    width: 92%;
+    gap: 16px;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt span {
+    font-size: 1.65rem;
+    max-width: 100%;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt p,
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_txt p {
+    max-width: 100%;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_txt a {
+    margin-top: 8px;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_img {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    justify-content: flex-end;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sol .Servicebox_img img {
+    width: 160px;
+    margin-bottom: -20px;
+    transform: translateX(10px);
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sag {
+    padding: 24px;
+    min-height: 260px;
+    gap: 24px;
+  }
+
+  .ServiceOffers_main .ServiceOffers .ServiceOffers_Sag .ServiceOffers_Sag_txt span {
+    font-size: 1.6rem;
+  }
+}

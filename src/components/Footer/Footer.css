@@ -174,3 +174,132 @@
     color: white;
     cursor: pointer;
 }
+/* Kiçik noutbuk və geniş planşetlər (1280px və aşağı) */
+@media (max-width: 1280px) {
+  .footer-main .footer-main-2 {
+    width: 82%;
+    gap: 28px;
+  }
+
+  .footer-logo {
+    flex: 0 0 140px;
+  }
+
+  .footer-logo img {
+    width: 170px;
+  }
+
+  .footer-main .footer-main-2 nav {
+    margin-left: 0;
+  }
+
+  .footer-main .footer-main-2 nav ul {
+    padding-left: 0;
+    column-gap: 18px;
+    row-gap: 18px;
+  }
+
+  .footer-main .footer-main-2 nav ul li:nth-child(3n) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Planşetlər (992px və aşağı) */
+@media (max-width: 992px) {
+  .footer-main .footer-main-2 {
+    width: 90%;
+    gap: 28px;
+  }
+
+  .footer-logo {
+    flex: 0 0 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .footer-main .footer-main-2 nav {
+    flex: 1 1 100%;
+  }
+
+  .footer-main .footer-main-2 nav ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-download {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .qr-scane {
+    display: none;
+  }
+
+  .app-store {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .footer-end {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .footer-end .footer-end-rigth {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+/* Mobil cihazlar (600px və aşağı) */
+@media (max-width: 600px) {
+  .footer-main .footer-main-2 {
+    width: 92%;
+    padding: 32px 0;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    flex: 0 0 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .footer-main .footer-main-2 nav ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+    column-gap: 16px;
+  }
+
+  .footer-main .footer-main-2 nav ul li a {
+    white-space: normal;
+  }
+
+  .mobile-download {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .app-store {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .app-store-black-div {
+    width: auto;
+    max-width: none;
+  }
+
+  .footer-end .footer-end-rigth {
+    gap: 14px;
+  }
+}
