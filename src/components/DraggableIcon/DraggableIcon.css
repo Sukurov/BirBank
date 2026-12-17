@@ -1,4 +1,3 @@
-
 .draggable-icon {
   position: fixed;
   width: 50px;
@@ -14,19 +13,15 @@
   z-index: 99999;
   cursor: grab;
   user-select: none;
+  touch-action: none;
   transition: background-color 0.2s, color 0.2s;
-}
-
-.draggable-icon:hover {
-  background-color: red;
-  color: white;
 }
 
 .draggable-icon.dragging {
   cursor: grabbing;
 }
 
-/* Sağ aşağıdakı əvvəlki icon */
+/* Sağ aşağıdakı sabit icon */
 .fixed-icon {
   position: fixed;
   right: 45px;
@@ -39,13 +34,55 @@
   transition: 0.5s;
   cursor: pointer;
 }
-.fixed-icon:hover{
-  width: 100px;
-  height: 100px;
-  transition: 0.5s;
-}
+
 .fixed-icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* Hover yalnız kompüterdə işləsin ki, telefonda basanda qırmızı rəngdə ilişib qalmasın */
+@media (hover: hover) {
+  .draggable-icon:hover {
+    background-color: red;
+    color: white;
+  }
+
+  .fixed-icon:hover {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Planşet və mobil (768px və aşağı) */
+@media (max-width: 768px) {
+  .draggable-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    border-width: 1.5px;
+  }
+
+  .fixed-icon {
+    right: 18px;
+    bottom: 18px;
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Kiçik mobil ekranlar (480px və aşağı) */
+@media (max-width: 480px) {
+  .draggable-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .fixed-icon {
+    right: 14px;
+    bottom: 14px;
+    width: 50px;
+    height: 50px;
+  }
 }

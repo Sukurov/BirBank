@@ -1,6 +1,7 @@
-
 import { useState } from "react";
 import "./LoanCalculator.css";
+import hesablaIcon from "../../assets/img/hesabla-icon.svg";
+import infoIcon from "../../assets/img/info_icon.svg";
 
 export default function LoanCalculator() {
   const [amount, setAmount] = useState(5000);
@@ -68,9 +69,7 @@ export default function LoanCalculator() {
 
           {sliders.map((slider, index) => {
             const progress =
-              ((slider.value - slider.min) /
-                (slider.max - slider.min)) *
-              100;
+              ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
 
             return (
               <div className="calc-input-group" key={index}>
@@ -88,9 +87,7 @@ export default function LoanCalculator() {
                   max={slider.max}
                   step={slider.step}
                   value={slider.value}
-                  onChange={(e) =>
-                    slider.setValue(Number(e.target.value))
-                  }
+                  onChange={(e) => slider.setValue(Number(e.target.value))}
                   style={{
                     background: `linear-gradient(to right, #ec3342 ${progress}%, #dcdde3 0%)`,
                   }}
@@ -108,7 +105,7 @@ export default function LoanCalculator() {
         <div className="hesabla-netice">
           <div className="hesabla-netice-top">
             <div className="hesabla-netice-img-div">
-              <img src="/src/assets/img/hesabla-icon.svg" alt="" />
+              <img src={hesablaIcon} alt="" />
             </div>
 
             <div className="hesabla-netice-top-txt">
@@ -124,7 +121,7 @@ export default function LoanCalculator() {
 
           <div className="hesabla-netice-bottom">
             <div className="hesabla-netice-bottom-txt">
-              <img src="/src/assets/img/info_icon.svg" alt="" />
+              <img src={infoIcon} alt="" />
               <span>
                 Müştərilərimizə asanlıqla əldə edə biləcəkləri taksit kartı
                 təklif edirik.

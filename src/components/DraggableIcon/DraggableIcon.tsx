@@ -5,13 +5,13 @@ import chatIconFixed from "../../assets/img/chat_icon_fiksed.svg";
 
 export default function DraggableIcon() {
   const [leftPosition, setLeftPosition] = useState({
-    x: 20,
+    x: 16,
     y: window.innerHeight / 2,
   });
 
   const [isDragging, setIsDragging] = useState(false);
 
-  function handleMouseDown(e: React.MouseEvent<HTMLDivElement>) {
+  function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
     e.preventDefault();
     setIsDragging(true);
 
@@ -21,33 +21,38 @@ export default function DraggableIcon() {
     const startLeft = leftPosition.x;
     const startTop = leftPosition.y;
 
-    function handleMouseMove(event: MouseEvent) {
+    const iconWidth = e.currentTarget.offsetWidth;
+    const iconHeight = e.currentTarget.offsetHeight;
+
+    function handlePointerMove(event: PointerEvent) {
       setLeftPosition({
         x: Math.max(
           0,
           Math.min(
             startLeft + event.clientX - startX,
-            window.innerWidth - 54
+            window.innerWidth - iconWidth
           )
         ),
         y: Math.max(
           0,
           Math.min(
             startTop + event.clientY - startY,
-            window.innerHeight - 54
+            window.innerHeight - iconHeight
           )
         ),
       });
     }
 
-    function handleMouseUp() {
+    function handlePointerUp() {
       setIsDragging(false);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
     }
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
   }
 
   return (
@@ -59,7 +64,7 @@ export default function DraggableIcon() {
           left: leftPosition.x,
           top: leftPosition.y,
         }}
-        onMouseDown={handleMouseDown}
+        onPointerDown={handlePointerDown}
       >
         <TbMan style={{ scale: "1.3" }} />
       </div>
